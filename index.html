@@ -61,6 +61,6 @@ else if(step=="addr"){o.addr=v;step="";say("تأكيد الطلب:\n"+summary()+
 else{ const m=P.find(x=>v.includes(x.n.split(" ")[0]));say(m?`${m.n} بسعر ${m.p} ج.م. تحب أضيفه؟`:"اختار من الأزرار:");if(m)opts([["أضفه",()=>add(m.id)]]);else menu()}};
 async function send(){const body={_subject:"طلب جديد من Unlimited Services",order:summary(),name:o.name,phone:o.phone,address:o.addr};
 if(!ORDER_ENDPOINT){say("(وضع التجربة) الطلب جاهز ومتبعتش لحد. لما نربط الإيميل هيوصل لصاحب المتجر.");console.log(body);cart={};return menu()}
-try{const r=await fetch(ORDER_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(body)});if(!r.ok)throw 0;say("تم استلام طلبك. هنتواصل معاك قريب.");cart={}}catch{say("حصلت مشكلة في إرسال الطلب. حاول تاني.")}menu()}
+try{const r=await fetch(ORDER_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(body)});const j=await r.json();if(!r.ok||String(j.success)!=="true")throw 0;say("تم استلام طلبك. هنتواصل معاك قريب.");cart={}}catch{say("حصلت مشكلة في إرسال الطلب. حاول تاني.")}menu()}
 $("#fab").onclick=()=>{$("#bot").classList.toggle("open");if(!log.children.length){say("أهلاً! أنا مساعد المتجر. أقدر أعرض المنتجات وآخد طلبك.");menu()}};
 </script></body></html>
